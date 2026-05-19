@@ -73,6 +73,13 @@ class ResponseTest < Test::Unit::TestCase
     assert_match(/^X-Whatever: stuff\r\nX-Whatever: bleh\r\n/, out.string)
   end
 
+  def test_rack3_array_headers
+    out = StringIO.new
+    http_response_write(out, 200, {"Set-Cookie" => ["a=1", "b=2"]}, [])
+    assert ! out.closed?
+    assert_match(/^Set-Cookie: a=1\r\nSet-Cookie: b=2\r\n/, out.string)
+  end
+
   # Even though Rack explicitly forbids "Status" in the header hash,
   # some broken clients still rely on it
   def test_status_header_added
