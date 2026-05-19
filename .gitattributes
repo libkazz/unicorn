@@ -3,3 +3,4 @@
 *.ru diff=ruby
 Rakefile diff=ruby
 bin/* diff=ruby
+ext/unicorn_http/unicorn_http.c -whitespace
